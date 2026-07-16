@@ -1,0 +1,8 @@
+/* src/components/MessageList.css */
+.message-list {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,7 @@
+{
+  "_NOTE": "This file is named plugin.json.deferred because the Multica plugin validator (DOS-228) and registry (DOS-229) do not yet support type:gui plugins without an engine block. Do not rename to plugin.json until those dependencies land.",
+  "name": "hermes-chat",
+  "version": "0.1.0",
+  "type": "gui",
+  "entrypoint": "index.html"
+}
