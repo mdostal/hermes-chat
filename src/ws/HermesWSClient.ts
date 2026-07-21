@@ -37,6 +37,7 @@ class HermesWSClient {
   private reconnectAttempts = 0;
   private maxReconnectAttempts = 5;
   private reconnectInterval = 1000; // start with 1s
+  private intentionalClose = false;
 
   public onReady: ((sessionId: string) => void) | null = null;
   public onToken: ((delta: string, msgId: string) => void) | null = null;
@@ -50,6 +51,7 @@ class HermesWSClient {
   }
 
   public connect() {
+    this.intentionalClose = false;
     this.onStateChange?.('connecting');
     const url = new URL(this.config.gatewayUrl);
     url.searchParams.append('token', this.config.token);
@@ -88,6 +90,9 @@ class HermesWSClient {
     };
 
     this.ws.onclose = (event) => {
+        if (this.intentionalClose) {
+            return;
+        }
         if (event.code === 4401) { // auth_failed
             this.onStateChange?.('error');
             this.onError?.('auth_failed', '');
@@ -117,6 +122,7 @@ class HermesWSClient {
   }
 
   public close() {
+    this.intentionalClose = true;
     this.ws?.close();
     this.ws = null;
     this.onStateChange?.('disconnected');

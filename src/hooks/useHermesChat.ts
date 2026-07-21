@@ -88,6 +88,7 @@ export const useHermesChat = (config: HermesChatConfig | null) => {
     const msgId = crypto.randomUUID();
     const newMessage: Message = { id: msgId, text, sender: 'user' };
     setMessages((prev) => [...prev, newMessage]);
+    setIsStreaming(true);
     clientRef.current?.sendMessage(text, msgId);
   }, []);
 
