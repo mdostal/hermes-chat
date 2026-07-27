@@ -5,18 +5,20 @@ interface HermesChatConfig {
   token: string;
 }
 
+type ServerErrorCode =
+  | 'auth_failed'
+  | 'session_not_found'
+  | 'rate_limited'
+  | 'bad_request'
+  | 'internal';
+
 type ServerMessage =
   | { type: 'ready'; session_id: string }
   | { type: 'token'; delta: string; msg_id: string }
   | { type: 'done'; msg_id: string }
   | {
       type: 'error';
-      code:
-        | 'auth_failed'
-        | 'session_not_found'
-        | 'rate_limited'
-        | 'bad_request'
-        | 'internal';
+      code: ServerErrorCode;
       msg_id: string;
     };
 
@@ -41,7 +43,7 @@ class HermesWSClient {
   public onReady: ((sessionId: string) => void) | null = null;
   public onToken: ((delta: string, msgId: string) => void) | null = null;
   public onDone: ((msgId: string) => void) | null = null;
-  public onError: ((code: ServerMessage['code'], msgId: string) => void) | null =
+  public onError: ((code: ServerErrorCode, msgId: string) => void) | null =
     null;
   public onStateChange: ((state: string) => void) | null = null;
 

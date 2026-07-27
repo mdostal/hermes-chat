@@ -1,6 +1,7 @@
-# Hermes Chat Panel
+# Hermes Chat
 
-This is a standalone React application that provides a chat interface for the Hermes service.
+Hermes Chat contains the standalone React chat panel and the Node.js Slack service entrypoint
+for the Hermes Pantheon plugin.
 
 ## Development
 
@@ -10,25 +11,32 @@ This is a standalone React application that provides a chat interface for the He
     ```
 
 2.  **Create a `.env` file:**
-    Copy the `.env.example` file to a new file named `.env` and fill in the values for the gateway URL and token.
+    Copy the `.env.example` file to a new file named `.env` and fill in the Slack app values.
     ```bash
     cp .env.example .env
     ```
 
-3.  **Run the development server:**
+3.  **Run the React development server:**
     ```bash
     npm run dev
     ```
     The application will be available at `http://localhost:5173`.
 
+4.  **Build and run the Slack service:**
+    ```bash
+    npm run build:server
+    npm start
+    ```
+
 ## Build
 
-To create a production build, run:
+To compile the Slack service to `dist/` and create the React production build, run:
 ```bash
 npm run build
 ```
 
 ## Type Checking
+
 To run the TypeScript type checker, run:
 ```bash
 npm run typecheck

@@ -17,7 +17,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
   const streamingClass = message.isStreaming ? 'streaming' : '';
 
   return (
-    <div className={`${bubbleClass} ${errorClass}`}>
+    <div className={`${bubbleClass} ${errorClass} ${streamingClass}`}>
       <div className="text">{message.text}</div>
       {message.isStreaming && <div className="cursor"></div>}
     </div>
