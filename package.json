@@ -15,10 +15,12 @@
     "typecheck:server": "tsc -p tsconfig.json --noEmit",
     "typecheck:web": "tsc -p tsconfig.app.json --noEmit",
     "typecheck:config": "tsc -p tsconfig.node.json --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@slack/bolt": "^5.0.0",
+    "dotenv": "^17.2.3",
     "pino": "^10.3.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
@@ -31,6 +33,7 @@
     "@vitejs/plugin-react": "^6.0.3",
     "oxlint": "^1.71.0",
     "typescript": "~6.0.2",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "vitest": "^3.2.4"
   }
 }
